@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Vercel-Ready NLP Project</p>
+        <h1>AI Resume Analyzer</h1>
+        <p class="hero-text">
+          Parse resumes, compare them with a job description, calculate resume-job match scores,
+          simulate ATS filtering, and highlight the missing skills that matter.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">What it analyzes</p>
+        <ul class="hero-points">
+          <li>Resume parsing</li>
+          <li>TF-IDF cosine similarity</li>
+          <li>ATS keyword scanning</li>
+          <li>Multi-resume ranking</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-label">Single Resume</p>
+            <h2>Analyze One Candidate</h2>
+          </div>
+        </div>
+        <form id="analyze-form" class="form-stack">
+          <label class="field">
+            <span>Job Description</span>
+            <textarea name="job_description" rows="10" placeholder="Paste the job description here..." required></textarea>
+          </label>
+          <label class="field">
+            <span>Resume File</span>
+            <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+          </label>
+          <button type="submit" class="button-primary">Analyze Resume</button>
+        </form>
+        <div id="analyze-status" class="status-text"></div>
+        <div id="analyze-result" class="result-block hidden"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-label">ATS Simulation</p>
+            <h2>Rank Multiple Resumes</h2>
+          </div>
+        </div>
+        <form id="rank-form" class="form-stack">
+          <label class="field">
+            <span>Job Description</span>
+            <textarea name="job_description" rows="10" placeholder="Paste the target role description here..." required></textarea>
+          </label>
+          <div class="inline-fields">
+            <label class="field">
+              <span>Minimum Match Score</span>
+              <input type="range" name="threshold" min="0" max="100" value="60">
+              <strong id="threshold-value">60%</strong>
+            </label>
+            <label class="field">
+              <span>Resume Files</span>
+              <input type="file" name="resumes" accept=".pdf,.docx,.txt" multiple required>
+            </label>
+          </div>
+          <button type="submit" class="button-primary">Run ATS Simulation</button>
+        </form>
+        <div id="rank-status" class="status-text"></div>
+        <div id="rank-result" class="result-block hidden"></div>
+      </article>
+    </section>
+
+    <section class="footer-note">
+      <p>Supported file types: PDF, DOCX, TXT. Recommended upload size: under 4 MB per file for Vercel Functions.</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
